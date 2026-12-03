@@ -38,10 +38,17 @@
                     android:id="@+id/itemName"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textSize="18sp"
+                    android:textSize="14sp"
                     android:layout_weight="1"
                     android:text="@string/nombre_comida"
                     android:textStyle="bold"/>
+                <ImageButton
+                    android:id="@+id/enFavorit"
+                    android:layout_height="22dp"
+                    android:layout_width="22dp"
+                    android:src="@drawable/favorite"
+                    />
+
                 <ImageButton
                     android:id="@+id/itemOpen"
                     android:layout_height="22dp"

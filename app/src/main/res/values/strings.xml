@@ -231,5 +231,9 @@
     <string name="armenia">Armenia</string>
     <string name="vegetal">Vegetal</string>
     <string name="animal">Animal</string>
+    <string name="pais">País</string>
+    <string name="gluten">Gluten</string>
+    <string name="limpiar">Limpiar</string>
+    <string name="aplicar">Aplicar</string>
 
 </resources>

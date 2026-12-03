@@ -6,8 +6,11 @@ import androidx.recyclerview.widget.RecyclerView
 
 class Adapter(
     private var recetas: List<Receta>,
-    private val onItemClick: (Receta) -> Unit
+    private var favs: List<Receta>,
+    private val onItemClick: (Receta) -> Unit,
+    private val onItemFavClick: (Receta) -> Unit
 ) : RecyclerView.Adapter<ViewHolder>() {
+
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -15,22 +18,28 @@ class Adapter(
     ): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item, parent, false)
-        return ViewHolder(view, onItemClick)
+        return ViewHolder(view, onItemClick, onItemFavClick)
     }
 
-    override fun getItemCount(): Int { return recetas.size }
+    //override fun getItemCount(): Int { return recetas.size }
+    override fun getItemCount() = recetas.size      //MEJOR
 
     override fun onBindViewHolder( //Muestra la receta escogida
         holder: ViewHolder,
-        index: Int
+        ind: Int
     ) {
-        val receta = recetas[index]
-        holder.mostrarReceta(receta)
+        val receta = recetas[ind]
+        holder.mostrarReceta(receta, receta in favs)
     }
 
     // Actualiza la lista mostrada en el RecyclerView
     fun updateList(newList: List<Receta>) {
         recetas = newList
+        notifyDataSetChanged()
+    }
+
+    fun updateListFavs(newList: List<Receta>) {
+        favs = newList
         notifyDataSetChanged()
     }
 }

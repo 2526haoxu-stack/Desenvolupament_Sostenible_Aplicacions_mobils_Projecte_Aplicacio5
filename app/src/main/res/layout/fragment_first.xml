@@ -46,17 +46,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/categoria"
+                android:text="@string/pais"
                 android:textStyle="bold" />
 
             <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupCategoria"
+                android:id="@+id/chipGrupoPais"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/chipTodas"
+                    android:id="@+id/chipTodosPaises"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -104,7 +104,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/armenia"/>
+            </com.google.android.material.chip.ChipGroup>
 
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupTipus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:singleSelection="true">
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipTipoTodos"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/todas" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipVegetal"
                     style="@style/Widget.Material3.Chip.Filter"
@@ -120,6 +133,42 @@
                     android:text="@string/animal"/>
             </com.google.android.material.chip.ChipGroup>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/gluten"
+                android:textStyle="bold" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupGluten"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipGlutenTodos"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/todas" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipConGluten"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Con gluten" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSinGluten"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sin gluten" />
+            </com.google.android.material.chip.ChipGroup>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -132,13 +181,13 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Limpiar" />
+                    android:text="@string/limpiar" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAplicar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Aplicar" />
+                    android:text="@string/aplicar" />
             </LinearLayout>
         </LinearLayout>
         <androidx.recyclerview.widget.RecyclerView

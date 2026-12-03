@@ -12,30 +12,16 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.TransitionManager
-import com.example.activitat_05.viewModels.RecetaViewModel
 import com.google.android.material.chip.ChipGroup
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
+import com.example.activitat_05.viewModels.RecetasViewModel
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [firstFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class firstFragment : Fragment(R.layout.fragment_first) {
-    private val viewModel: RecetaViewModel by viewModels()
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_first, container, false)
-    }
+    private val viewModel: RecetasViewModel by activityViewModels()
+    private lateinit var chipGroupPais: ChipGroup
+    private lateinit var chipGroupTipus: ChipGroup
+    private lateinit var chipGroupGluten: ChipGroup
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -44,15 +30,17 @@ class firstFragment : Fragment(R.layout.fragment_first) {
         recyclerView.layoutManager = GridLayoutManager(requireContext(), 2)
 
         val adapter = Adapter(
-            DataSourceRecetas.recetas
-        ) { receta ->
-            Toast.makeText(
-                requireContext(),
-                receta.name,
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+            emptyList(),
+            emptyList(),
+            onItemClick = { receta ->
+                Toast.makeText(requireContext(), receta.name, Toast.LENGTH_SHORT).show()
+            },
+            onItemFavClick = { }
+        )
         recyclerView.adapter = adapter
+
+        // OBserva la llista filtrada amb el viewModels
+        viewModel.recetas.observe(viewLifecycleOwner) { adapter.updateList(it)}
 
         // Configuración del SearchView --> Start
         val searchView = view.findViewById<SearchView>(R.id.fFragmentSearch)
@@ -62,8 +50,7 @@ class firstFragment : Fragment(R.layout.fragment_first) {
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                val filteredList = viewModel.filter(newText)
-                adapter.updateList(filteredList)
+                viewModel.setInput(newText.orEmpty())
                 return true
             }
         })
@@ -72,7 +59,10 @@ class firstFragment : Fragment(R.layout.fragment_first) {
         val filterIcon = view.findViewById<ImageView>(R.id.fFragmentFilter)
         val filterPanel = view.findViewById<View>(R.id.filterPanel)
         val container = view.findViewById<ViewGroup>(R.id.filterPanel).parent as ViewGroup
-        val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupCategoria)
+
+        chipGroupPais = view.findViewById(R.id.chipGrupoPais)
+        chipGroupTipus = view.findViewById(R.id.chipGroupTipus)
+        chipGroupGluten = view.findViewById(R.id.chipGroupGluten)
 
         // Mostrar / ocultar con animación
         filterIcon.setOnClickListener {
@@ -82,44 +72,44 @@ class firstFragment : Fragment(R.layout.fragment_first) {
         }
 
         view.findViewById<View>(R.id.btnAplicar).setOnClickListener {
-            val categoria = when (chipGroup.checkedChipId) {
-                R.id.chipJaponesa -> "Japonesa"
-                R.id.chipEspañola -> "Española"
-                R.id.chipItaliana -> "Italiana"
-                R.id.chipUcraniana -> "Ucraniana"
-                R.id.chipGriega -> "Griega"
-                R.id.chipArmenia -> "Armenia"
-                R.id.chipVegetal -> "Vegetal"
-                R.id.chipAnimal -> "Animal"
-                else -> null // Todas
-            }
-            aplicarFiltro(categoria)
+            viewModel.setPais(
+                when (chipGroupPais.checkedChipId) {
+                    R.id.chipJaponesa -> "Japonesa"
+                    R.id.chipEspañola -> "Española"
+                    R.id.chipItaliana -> "Italiana"
+                    R.id.chipUcraniana -> "Ucraniana"
+                    R.id.chipGriega -> "Griega"
+                    R.id.chipArmenia -> "Armenia"
+                    else -> null
+                }
+            )
+            viewModel.setVegan(
+                when (chipGroupTipus.checkedChipId) {
+                    R.id.chipVegetal -> true
+                    R.id.chipAnimal -> false
+                    else -> null
+                }
+            )
+
+            viewModel.setGluten(
+                when (chipGroupGluten.checkedChipId) {
+                    R.id.chipConGluten -> true
+                    R.id.chipSinGluten -> false
+                    else -> null
+                }
+            )
 
             TransitionManager.beginDelayedTransition(container)
             filterPanel.visibility = View.GONE
         }
 
         view.findViewById<View>(R.id.btnLimpiar).setOnClickListener {
-            chipGroup.check(R.id.chipTodas)
-            aplicarFiltro(null)
+            chipGroupGluten.check(R.id.chipGlutenTodos)
+            chipGroupTipus.check(R.id.chipTipoTodos)
+            chipGroupPais.check(R.id.chipTodosPaises)
+            viewModel.setPais(null)
+            viewModel.setVegan(null)
+            viewModel.setGluten(null)
         }
-    }
-
-    private fun aplicarFiltro(categoria: String?) {
-        // Aquí filtras tu lista y actualizas el adapter, por ejemplo:
-        // val filtradas = if (categoria == null) todasLasRecetas
-        //                 else todasLasRecetas.filter { it.categoria == categoria }
-        // adapter.submitList(filtradas)
-    }
-
-    companion object {
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            firstFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
     }
 }

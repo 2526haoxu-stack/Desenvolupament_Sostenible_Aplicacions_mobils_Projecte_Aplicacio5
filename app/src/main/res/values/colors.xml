@@ -28,6 +28,7 @@
     <color name="footerFosc">#33281C</color>
     <color name="textGeneralFosc">#F5E6D3</color>
     <color name="editTextFieldColorFosc">#F9B26E</color>
+    <color name="red">#D30D0D</color>
 
     Text sobre superfícies fosques (Blanc gairebé pur) -->
     <color name="text_sobre_superficie_fosc">#FFF4F4F5</color>
