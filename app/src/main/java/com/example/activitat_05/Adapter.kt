@@ -8,7 +8,10 @@ class Adapter(
     private var recetas: List<Receta>,
     private var favs: List<Receta>,
     private val onItemClick: (Receta) -> Unit,
-    private val onItemFavClick: (Receta) -> Unit
+    private val onItemFavClick: (Receta) -> Unit,
+    private val onEditClick: (Receta) -> Unit,
+    private val onDeleteClick: (Receta) -> Unit
+
 ) : RecyclerView.Adapter<ViewHolder>() {
 
 
@@ -18,7 +21,7 @@ class Adapter(
     ): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item, parent, false)
-        return ViewHolder(view, onItemClick, onItemFavClick)
+        return ViewHolder(view, onItemClick, onItemFavClick, onEditClick, onDeleteClick)
     }
 
     //override fun getItemCount(): Int { return recetas.size }

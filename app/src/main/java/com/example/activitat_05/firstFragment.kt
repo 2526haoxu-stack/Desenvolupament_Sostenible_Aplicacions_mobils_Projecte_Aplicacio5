@@ -35,12 +35,20 @@ class firstFragment : Fragment(R.layout.fragment_first) {
             onItemClick = { receta ->
                 Toast.makeText(requireContext(), receta.name, Toast.LENGTH_SHORT).show()
             },
-            onItemFavClick = { }
+            onItemFavClick = { receta ->
+                viewModel.toggleFavorito(receta)
+            },
+            onEditClick = { },
+            onDeleteClick = { receta ->
+                viewModel.eliminar(receta)
+            }
+
         )
         recyclerView.adapter = adapter
 
         // OBserva la llista filtrada amb el viewModels
-        viewModel.recetas.observe(viewLifecycleOwner) { adapter.updateList(it)}
+        viewModel.recetas.observe(viewLifecycleOwner) { adapter.updateList(it) }
+        viewModel.favs.observe(viewLifecycleOwner) { adapter.updateListFavs(it) }
 
         // Configuración del SearchView --> Start
         val searchView = view.findViewById<SearchView>(R.id.fFragmentSearch)

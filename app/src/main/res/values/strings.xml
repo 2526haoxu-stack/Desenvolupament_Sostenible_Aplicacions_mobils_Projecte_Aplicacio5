@@ -235,5 +235,11 @@
     <string name="gluten">Gluten</string>
     <string name="limpiar">Limpiar</string>
     <string name="aplicar">Aplicar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="modificar">Modificar</string>
+    <string name="sin_gluten">Sin gluten</string>
+    <string name="nombre_de_la_receta">Nombre de la receta</string>
+    <string name="es_vegana">Es vegana</string>
+    <string name="seleccionar_pa_s_de_origen">Seleccionar país de origen</string>
 
 </resources>

@@ -15,14 +15,31 @@ class RecetasViewModel : ViewModel() {
     private var input: String = ""
 
     private val _recetas = MutableLiveData<List<Receta>>(tot.toList())
+    private val _favs = MutableLiveData<List<Receta>>(emptyList())
+
     val recetas: LiveData<List<Receta>> = _recetas
+    val favs: LiveData<List<Receta>> = _favs
 
     fun setPais(pais: String?) { this.pais = pais; submit() }
     fun setVegan(vegan: Boolean?) { this.vegan = vegan; submit() }
     fun setGluten(gluten: Boolean?) { this.gluten = gluten; submit() }
     fun setInput(input: String) { this.input = input; submit() }
     fun afegir(r: Receta) { tot.add(r); submit() }
-    fun eliminar(r: Receta) { tot.remove(r); submit() }
+    fun eliminar(r: Receta) {
+        tot.remove(r)
+        _favs.value = _favs.value.orEmpty() - r
+        submit()
+    }
+
+    fun toggleFavorito(receta: Receta) {
+        val lista = _favs.value.orEmpty().toMutableList()
+        if (receta in lista) {
+            lista.remove(receta)
+        } else {
+            lista.add(receta)
+        }
+        _favs.value = lista
+    }
 
     private fun submit() {
         _recetas.value = tot.filter { r ->
