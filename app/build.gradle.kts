@@ -36,6 +36,13 @@ android {
 }
 
 dependencies {
+    // Retrofit Core
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    // Converter para gestionar JSON con Gson
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    // (Opcional) OkHttp Logging Interceptor para ver logs de las peticiones en Logcat
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
