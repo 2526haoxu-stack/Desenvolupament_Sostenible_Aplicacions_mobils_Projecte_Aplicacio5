@@ -51,12 +51,3 @@ Per millorar el codi i la seva part d'accessiblitat vam fer el següent:
 
 
 
-
-
-
-
-
-
-
-VIDEO DE LA PRÁCTICA 7.2
-https://drive.google.com/file/d/1FZV4zTGxefeIwYzli_O0MeIdDVpHuB3O/view?usp=sharing
