@@ -47,3 +47,16 @@ Per millorar el codi i la seva part d'accessiblitat vam fer el següent:
 - Vam posar mides de text en sp en comptes d'dp, per a que es respectin la mida de les lletres del sistema d'usuair.
 - Hem posar al bottom menu una icona i text per a que s'entengui bé que fa cada cosa.
 - Vam posar els colors i icones a colors.xml, themes.xml i al drawable.
+
+
+
+
+
+
+
+
+
+
+
+VIDEO DE LA PRÁCTICA 7.2
+https://drive.google.com/file/d/1FZV4zTGxefeIwYzli_O0MeIdDVpHuB3O/view?usp=sharing
