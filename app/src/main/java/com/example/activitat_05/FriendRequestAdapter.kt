@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 
 class FriendRequestAdapter(
-    private val items: List<FriendRequest>,
+    private var items: List<FriendRequest>,
     private val onAcceptClick: (FriendRequest) -> Unit,
     private val onRejectClick: (FriendRequest) -> Unit
 ) : RecyclerView.Adapter<FriendRequestHolder>() {
@@ -30,5 +30,11 @@ class FriendRequestAdapter(
     override fun onBindViewHolder(holder: FriendRequestHolder, position: Int) {
         val item = items[position]
         holder.bind(item)
+    }
+
+    // Actualiza la lista cuando llegan las solicitudes de la API
+    fun updateList(newList: List<FriendRequest>) {
+        items = newList
+        notifyDataSetChanged()
     }
 }

@@ -56,7 +56,7 @@ class OptionFriendActivity : AppCompatActivity() {
             recyclerViewItem.layoutManager = LinearLayoutManager(this)
 
             // 3. Crear llista de dades (des de DataSource o directament)
-            val firend = DataSourceFriend.friends
+            //val firend = DataSourceFriend.friends
 
             adapterItem = FriendItemAdapter(
                 items = viewModel.friendsList,
@@ -68,6 +68,14 @@ class OptionFriendActivity : AppCompatActivity() {
             // 5. Assignar l'Adapter al RecyclerView
             recyclerViewItem.adapter = adapterItem
 
+            // 6. Observar el ViewModel: cuando Retrofit trae los amigos, refrescamos el RecyclerView
+            viewModel.friends.observe(this) { friend ->
+                adapterItem.updateList(friend)
+            }
+            viewModel.error.observe(this) { mensaje ->
+                Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+            }
+
         // La de solicitudes de amistad
             // 1. Obtenir referència al RecyclerView del layout
             recyclerViewRequest = findViewById(R.id.friendRequestsRecyclerView)
@@ -76,9 +84,9 @@ class OptionFriendActivity : AppCompatActivity() {
             recyclerViewRequest.layoutManager = LinearLayoutManager(this)
 
             // 3. Crear llista de dades (des de DataSource o directament)
-            val request = DataSourceFriendRequest.requests
+            //val request = DataSourceFriendRequest.requests
             adapterRequest = FriendRequestAdapter(
-                items = request,
+                items = viewModel.requestsList,
                 onAcceptClick = { item ->
                     aceptarSolicitud(item)
                 },
@@ -89,6 +97,11 @@ class OptionFriendActivity : AppCompatActivity() {
 
             // 5. Assignar l'Adapter al RecyclerView
             recyclerViewRequest.adapter = adapterRequest
+
+            // 6. Observar el ViewModel: cuando Retrofit trae las solicitudes, refrescamos el RecyclerView
+            viewModel.solicitudes.observe(this) { solicitudes ->
+                adapterRequest.updateList(solicitudes)
+            }
         // Codigo de rV de Friend Item --> End
 
         // Listener de la barra de búsqueda segun la documentación
