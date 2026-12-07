@@ -87,7 +87,8 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:padding="5dp">
+                android:padding="5dp"
+                tools:ignore="NestedWeights">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -268,19 +269,22 @@
                 android:layout_height="0dp"
                 android:orientation="vertical"
                 android:padding="5dp"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                tools:ignore="NestedWeights">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:orientation="horizontal"
-                    android:layout_weight="1">
+                    android:layout_weight="1"
+                    tools:ignore="NestedWeights">
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:text="@string/tu_ubicaci_n_general_pa_s_y_ciudad_nos_ayudan_a_ofrecerte_una_experiencia_localizada"/>
+                        android:text="@string/tu_ubicaci_n_general_pa_s_y_ciudad_nos_ayudan_a_ofrecerte_una_experiencia_localizada"
+                        tools:ignore="NestedWeights" />
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"

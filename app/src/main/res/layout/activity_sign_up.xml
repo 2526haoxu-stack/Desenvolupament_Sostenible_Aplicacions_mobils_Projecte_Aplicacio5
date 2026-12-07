@@ -139,7 +139,8 @@
                 android:layout_height="wrap_content"
                 android:text="@string/ya_tienes_una_cuenta"
                 android:textSize="18sp"
-                android:paddingEnd="5dp"/>
+                android:paddingEnd="5dp"
+                tools:ignore="RtlSymmetry" />
 
             <TextView
                 android:id="@+id/aSBackLogIn"

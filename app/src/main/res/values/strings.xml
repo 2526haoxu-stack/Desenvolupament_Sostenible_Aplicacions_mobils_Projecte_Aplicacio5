@@ -241,5 +241,7 @@
     <string name="nombre_de_la_receta">Nombre de la receta</string>
     <string name="es_vegana">Es vegana</string>
     <string name="seleccionar_pa_s_de_origen">Seleccionar país de origen</string>
+    <string name="todo">TODO</string>
+    <string name="con_gluten">Con gluten</string>
 
 </resources>

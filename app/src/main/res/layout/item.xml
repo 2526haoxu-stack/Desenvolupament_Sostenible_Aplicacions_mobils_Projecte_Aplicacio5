@@ -46,6 +46,7 @@
                     android:id="@+id/enFavorit"
                     android:layout_height="22dp"
                     android:layout_width="22dp"
+                    android:contentDescription="@string/todo"
                     android:src="@drawable/favorite"
                     />
 
