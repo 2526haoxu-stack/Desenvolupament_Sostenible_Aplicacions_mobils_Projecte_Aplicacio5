@@ -112,7 +112,7 @@ class FriendItemViewModel : ViewModel() {
         val requestIndex = requestsList.indexOf(request)
         if (requestIndex != -1) {
             requestsList.removeAt(requestIndex)
-            val nuevoAmigo = FriendItem(request.name, request.userName)
+            val nuevoAmigo = FriendItem(request.id, request.name, request.userName)
             friendsList.add(nuevoAmigo)
             val friendInsertIndex = friendsList.size-1
             return Pair(requestIndex, friendInsertIndex)

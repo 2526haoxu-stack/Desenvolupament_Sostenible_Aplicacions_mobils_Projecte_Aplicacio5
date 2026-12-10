@@ -10,6 +10,7 @@ class FriendItemHolder(
     private val onItemClick: (FriendItem) -> Unit
 ) : RecyclerView.ViewHolder(itemView) {
 
+    private val id : TextView = itemView.findViewById(R.id.friendId)
     private val name : TextView = itemView.findViewById(R.id.friendName)
     private val userName : TextView = itemView.findViewById(R.id.friendUserName)
     private val btnRemove : ImageView = itemView.findViewById(R.id.eliminar)
@@ -19,6 +20,7 @@ class FriendItemHolder(
      * i configura els listeners d'esdeveniments.
      */
     fun bind(item: FriendItem) {
+        id.text = item.id.toString()
         name.text = item.name
         userName.text = item.userName
 

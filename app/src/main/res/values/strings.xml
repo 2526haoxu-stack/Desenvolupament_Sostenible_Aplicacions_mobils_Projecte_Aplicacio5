@@ -243,5 +243,7 @@
     <string name="seleccionar_pa_s_de_origen">Seleccionar país de origen</string>
     <string name="todo">TODO</string>
     <string name="con_gluten">Con gluten</string>
+    <string name="texto_ID">ID:</string>
+    <string name="valor_ID">1</string>
 
 </resources>
